@@ -8,53 +8,53 @@
 */
 
 const PRODUCTS = [
-  { 
-    id: "p1", 
-    name: "Organic Honey", 
-    price: 350, 
-    short: "Pure wildflower gold from the hives.", 
+  {
+    id: "p1",
+    name: "Organic Honey",
+    price: 350,
+    short: "Pure wildflower gold from the hives.",
     desc: "Our Raw Organic Honey is harvested from remote wildflower fields. It's unheated, unpasteurized, and full of natural enzymes and flavor. Perfect for your morning tea, toast, or as a natural sweetener for baking.",
-    image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=800"
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-ToEjWzGfCYPQQABCGc-9r_pBhOSWfvAGyg&s"
   },
-  { 
-    id: "p2", 
-    name: "Basmati Rice", 
-    price: 3200, 
-    short: "Aromatic extra-long grain (5kg).", 
+  {
+    id: "p2",
+    name: "Basmati Rice",
+    price: 3200,
+    short: "Aromatic extra-long grain (5kg).",
     desc: "Grown in the foothills of the Himalayas, our Premium Basmati Rice is aged for 2 years to enhance its natural aroma and ensure a non-sticky, fluffy texture. This 5kg bag is perfect for family feasts and gourmet biryanis.",
     image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=800"
   },
-  { 
-    id: "p3", 
-    name: "Extra Virgin Olive Oil", 
-    price: 1200, 
-    short: "Cold pressed, rich in antioxidants.", 
+  {
+    id: "p3",
+    name: "Olive Oil",
+    price: 1200,
+    short: "Cold pressed, rich in antioxidants.",
     desc: "Single-origin, cold-pressed extra virgin olive oil. With its fruity aroma and peppery finish, it's ideal for drizzling over salads, dipping fresh bread, or finishing grilled vegetables. Rich in heart-healthy monounsaturated fats.",
-    image: "https://images.unsplash.com/photo-1474979266404-7eaacabc88c5?auto=format&fit=crop&q=80&w=800"
+    image: "https://zorganics.pk/cdn/shop/files/EVOO2.jpg?v=1737482193"
   },
-  { 
-    id: "p4", 
-    name: "Roasted Almonds", 
-    price: 950, 
-    short: "Crunchy, sea-salted premium nuts.", 
+  {
+    id: "p4",
+    name: "Roasted Almonds",
+    price: 950,
+    short: "Crunchy, sea-salted premium nuts.",
     desc: "Carefully roasted at low temperatures to preserve their nutritional value, our premium almonds are lightly dusted with Mediterranean sea salt. A perfect protein-packed snack for health-conscious foodies.",
     image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&q=80&w=800"
   },
-  { 
-    id: "p5", 
-    name: "Organic Turmeric", 
-    price: 220, 
-    short: "Vibrant ground root, high curcumin.", 
+  {
+    id: "p5",
+    name: "Organic Turmeric",
+    price: 220,
+    short: "Vibrant ground root, high curcumin.",
     desc: "High-potency organic turmeric powder with 5% curcumin content. Sourced from sustainable farms, this vibrant spice is essential for authentic curries, golden lattes, and boosting your daily immunity.",
-    image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&q=80&w=800"
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRKQwJ7_SonN1x5EGTtXGMbVM6mkquHWfjVg&s"
   },
-  { 
-    id: "p6", 
-    name: "Whole Wheat Flour", 
-    price: 180, 
-    short: "Stone-ground, fiber-rich atta.", 
+  {
+    id: "p6",
+    name: "Whole Wheat Flour",
+    price: 180,
+    short: "Stone-ground, fiber-rich atta.",
     desc: "Traditional stone-ground whole wheat flour that retains the germ and bran. This 'Chakki' fresh atta makes soft, nutritious rotis and parathas with the wholesome goodness of the entire wheat grain.",
-    image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800"
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9yDFjFiqJNimbP-S9XastUixRrbfoUH6A-A&s"
   },
 ];
 
@@ -68,12 +68,12 @@ const formatPrice = (num) => "₹" + num.toLocaleString("en-IN");
 function renderProducts(items = PRODUCTS) {
   const grid = q("#products-grid");
   grid.innerHTML = "";
-  
+
   items.forEach((p, index) => {
     const card = document.createElement("article");
     card.className = "card";
     card.style.animationDelay = `${index * 0.1}s`;
-    
+
     card.innerHTML = `
       <div class="card-img-container">
         <img src="${p.image}" alt="${p.name}" class="card-img" loading="lazy">
@@ -104,7 +104,7 @@ function openModal(product) {
   q("#modal-desc").textContent = product.desc;
   q("#modal-price").textContent = formatPrice(product.price);
   q("#modal-image").src = product.image;
-  
+
   const initialQty = cart[product.id] || 1;
   q("#modal-qty").value = initialQty;
   updateTotal();
@@ -113,7 +113,7 @@ function openModal(product) {
   q("#payment-form").reset();
   q("#payment-success").hidden = true;
   q("#payment-form").hidden = false;
-  
+
   // Clear errors
   document.querySelectorAll(".error").forEach(el => el.textContent = "");
 }
@@ -162,8 +162,8 @@ function bindEvents() {
   // Search
   q("#search-input").addEventListener("input", (e) => {
     const term = e.target.value.toLowerCase();
-    const filtered = PRODUCTS.filter(p => 
-      p.name.toLowerCase().includes(term) || 
+    const filtered = PRODUCTS.filter(p =>
+      p.name.toLowerCase().includes(term) ||
       p.short.toLowerCase().includes(term)
     );
     renderProducts(filtered);
@@ -190,7 +190,7 @@ function bindEvents() {
     e.preventDefault();
     const name = q("#card-name").value;
     const cardNum = q("#card-number").value;
-    
+
     // Simulate API delay
     const btn = q(".payment-form .btn-primary");
     const originalText = btn.textContent;
@@ -201,7 +201,7 @@ function bindEvents() {
       const qty = Number(q("#modal-qty").value);
       cart[activeProduct.id] = qty;
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
-      
+
       q("#payment-form").hidden = true;
       const success = q("#payment-success");
       success.hidden = false;
