@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marjan Store — Premium Grocery & Kitchen</title>
+  <!-- Google Fonts: Outfit for a modern, crisp feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1 class="logo">Marjan Store</h1>
+      <p class="tagline">Premium Grocery — Freshness Delivered to Your Kitchen</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Search for fresh items..." id="search-input">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container">
+      <div class="section-header">
+        <h2>Fresh Arrivals</h2>
+        <p>Curated selection of high-quality essentials</p>
+      </div>
+      <div id="products-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-content glass-card">
+      <button id="modal-close" class="close-btn" aria-label="Close">&times;</button>
+      
+      <div class="modal-body">
+        <div class="modal-image-container">
+          <img id="modal-image" src="" alt="Product Image">
+        </div>
+        
+        <div class="modal-info">
+          <h2 id="modal-title"></h2>
+          <p id="modal-desc" class="modal-desc"></p>
+
+          <div class="price-section">
+            <div class="price-row">
+              <span class="label">Price:</span>
+              <span id="modal-price" class="price"></span>
+            </div>
+            <div class="qty-row">
+              <label for="modal-qty">Quantity:</label>
+              <div class="qty-input">
+                <button class="qty-btn" id="qty-minus">-</button>
+                <input type="number" id="modal-qty" min="1" value="1" readonly />
+                <button class="qty-btn" id="qty-plus">+</button>
+              </div>
+            </div>
+            <div class="total-row">
+              <span class="label">Total Amount:</span>
+              <strong id="modal-total" class="total"></strong>
+            </div>
+          </div>
+
+          <form id="payment-form" class="payment-form">
+            <h3>Secure Checkout</h3>
+
+            <div class="input-group">
+              <label>Card Number</label>
+              <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="24" inputmode="numeric" required />
+              <small id="card-number-error" class="error"></small>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label>CVV</label>
+                <input type="text" id="card-cvv" placeholder="123" maxlength="4" inputmode="numeric" required />
+                <small id="card-cvv-error" class="error"></small>
+              </div>
+              <div class="input-group">
+                <label>Cardholder Name</label>
+                <input type="text" id="card-name" placeholder="John Doe" required />
+                <small id="card-name-error" class="error"></small>
+              </div>
+            </div>
+
+            <div class="buttons">
+              <button type="submit" class="btn btn-primary btn-glow">Confirm Payment</button>
+              <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+          </form>
+
+          <div id="payment-success" class="success-alert" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Marjan Store. Crafted for quality.</p>
+      <p class="disclaimer">Demo Project — No actual transactions</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
