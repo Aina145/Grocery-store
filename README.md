@@ -3,7 +3,7 @@
 A modernized, premium grocery store interface with a focus on high-quality visuals, emerald & slate aesthetics, and smooth user interactions.
 
 ## 🔗 Live Demo
-Check out the live project here: [https://aina145.github.io/Grocery-store/](https://aina145.github.io/Grocery-store/)
+Check out the live project here:  https://aina145.github.io/Grocery-store/
 
 ## 📝 Description
 ye mein ne practice mein bnaya tha.
